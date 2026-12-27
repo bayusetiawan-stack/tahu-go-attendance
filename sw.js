@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tahugo-absen-v2';
+const CACHE_NAME = 'tahugo-absen-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',

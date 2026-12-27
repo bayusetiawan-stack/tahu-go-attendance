@@ -551,6 +551,8 @@
     return typeof google !== 'undefined' && google.script && google.script.run;
   }
 
+  var DEFAULT_STANDALONE_API_URL_ = 'https://script.google.com/macros/s/AKfycbwNOFYJPsK9_tclbMmL-w0okD48RxwlkTamZv05UbCQ26i65-TGDOsxKd1LuvgNKFkI/exec';
+
   function getStandaloneApiUrl_() {
     var params = new URLSearchParams(window.location.search);
     var fromQuery = params.get('api');
@@ -565,7 +567,10 @@
       var cleanUrl = window.location.pathname;
       window.history.replaceState({}, document.title, cleanUrl);
     }
-    return (fromQuery && fromQuery.trim()) || window.TG_GAS_API_URL || localStorage.getItem('tg_gas_api_url') || '';
+    return (fromQuery && fromQuery.trim()) ||
+      window.TG_GAS_API_URL ||
+      localStorage.getItem('tg_gas_api_url') ||
+      DEFAULT_STANDALONE_API_URL_;
   }
 
   function getStandaloneApiKey_() {
